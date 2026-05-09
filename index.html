@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de Bios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bios-container">
+        <header>
+            <div class="logo">NITRO</div>
+            <div class="top-info">
+                <span>Horário</span>
+                <span id="clock">15:32</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="sidebar">
+                <ul>
+                    <li>Information</li>
+                    <li>Main</li>
+                    <li>Advanced</li>
+                    <li>Security</li>
+                    <li class="active">Boot</li>
+                    <li>Exit</li>
+                </ul>
+            </section>
+
+            <section class="content">
+                <h2>Boot Priority Order</h2>
+                <p class="instruction">Arraste os dispositivos para definir a prioridade de inicialização:</p>
+                
+                <div id="drag-container" class="drag-area">
+                    <div class="boot-card" draggable="true" id="hdd">
+                        <div class="icon">💾</div>
+                        <div class="details">
+                            <span class="label">HDD0: WD PC SN740</span>
+                            <span class="status">Status: OK</span>
+                        </div>
+                        <div class="drag-handle">⋮⋮</div>
+                    </div>
+
+                    <div class="boot-card" draggable="true" id="usb">
+                       
+                        <div class="icon">⏏️</div> 
+                        <div class="details">
+                            <span class="label">USB: Generic Flash Drive</span>
+                            <span class="status">Status: Bootable</span>
+                        </div>
+                        <div class="drag-handle">⋮⋮</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+           
+            <button id="btn-salvar" class="save-button">Salvar</button>
+        </footer>
+    </div>
+
+  
+    <div id="modal-confirm" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Confirmar</h3>
+            <p>Deseja salvar as alterações e sair?</p>
+            <div class="modal-buttons">
+                <button id="confirm-sim" class="btn-modal btn-orange">Sim</button>
+                <button id="confirm-nao" class="btn-modal btn-gray">Não</button>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="modal-success" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Sucesso</h3>
+            <p>Alteração feita com sucesso!</p>
+            <div class="modal-buttons">
+                <button id="success-ok" class="btn-modal btn-orange">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
